@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Тест Liquid Glass 6.8.5 ULTRA - Оптический Стенд</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+	<!-- УЛЬТРА-КОМПАКТНАЯ ГОРИЗОНТАЛЬНАЯ ПАНЕЛЬ -->
+	<div class="control-panel ultra-layout" id="ui-panel">
+		<div class="ui-left-block">
+			<!-- Линия 1: Матрицы и Цвета -->
+			<div class="ui-mini-row">
+				<div class="control-group flex-1">
+					<select id="select-base">
+						<option value="matrix1">Матрица 1 (Base64)</option>
+						<option value="matrix2">Матрица 2 (Base64)</option>
+						<option value="matrix3">Матрица 3 (Base64)</option>
+						<option value="matrix4">Матрица 4 (Base64)</option>
+						<option value="matrix5">Матрица 5 (Base64)</option>
+						<option value="matrix6">Матрица 6 (Base64)</option>
+						<option value="matrix7">Матрица 7 (Base64)</option>
+						<option value="normal1">Карта нормалей 1</option>
+						<option value="normal2">Карта нормалей 2</option>
+						<option value="normal3">Карта нормалей 3</option>
+						<option value="wave">3D Жидкая Волна (Live-анимация)</option>
+						<option value="crystal">3D Цифровой Кристалл</option>
+						<option value="none">Чистое стекло (Без дисторсии)</option>
+					</select>
+				</div>
+				<div class="control-group flex-1">
+					<select id="select-color">
+						<option value="transparent">Цвет: Прозрачный</option>
+						<option value="green">Цвет: Зеленый фильтр</option>
+						<option value="blue">Цвет: Синий фильтр</option>
+						<option value="red">Цвет: Красный фильтр</option>
+						<option value="yellow">Цвет: Желтый фильтр</option>
+						<option value="cyan">Цвет: Голубой фильтр</option>
+						<option value="purple">Цвет: Фиолетовый фильтр</option>
+						<option value="obsidian">Цвет: Обсидиан</option>
+					</select>
+				</div>
+			</div>
+
+			<!-- Линия 2: Ползунки параметров -->
+			<div class="ui-mini-row sliders-grid">
+				<div class="control-group flex-1">
+					<div class="slider-header">
+						<label for="range-scale">Дисторсия:</label>
+						<span id="val-scale">40</span>
+					</div>
+					<input type="range" id="range-scale" min="-100" max="100" value="40">
+				</div>
+				<div class="control-group flex-1" id="group-chroma-scale">
+					<div class="slider-header">
+						<label for="range-chroma">Аберрация:</label>
+						<span id="val-chroma">20</span>
+					</div>
+					<input type="range" id="range-chroma" min="0" max="60" value="20">
+				</div>
+				<div class="control-group flex-1 id-wave-only" id="group-wave-freq" style="display: none;">
+					<div class="slider-header">
+						<label for="range-freq">Частота волн:</label>
+						<span id="val-freq">0.02</span>
+					</div>
+					<input type="range" id="range-freq" min="0.005" max="0.1" step="0.001" value="0.02">
+				</div>
+				<div class="control-group flex-1 noise-controls" id="group-noise-freq" style="display: none;">
+					<div class="slider-header">
+						<label for="range-noise-freq">Частота шума:</label>
+						<span id="val-noise-freq">0.11</span>
+					</div>
+					<input type="range" id="range-noise-freq" min="0.01" max="0.5" step="0.01" value="0.11">
+				</div>
+				<div class="control-group flex-1 noise-controls" id="group-noise-oct" style="display: none;">
+					<div class="slider-header">
+						<label for="range-noise-oct">Октавы шума:</label>
+						<span id="val-noise-oct">2</span>
+					</div>
+					<input type="range" id="range-noise-oct" min="1" max="5" step="1" value="2">
+				</div>
+			</div>
+		</div>
+
+		<!-- Правая секция: Линейка кастомных тумблеров (5 штук) -->
+		<div class="ui-right-toggles">
+			<div class="ui-toggle-item mini-toggle" id="toggle-chroma-root"><span>Аберрация</span><div class="mock-toggle active" id="chk-chroma-custom"></div></div>
+			<div class="ui-toggle-item mini-toggle" id="toggle-blur-root"><span>Блюр (5px)</span><div class="mock-toggle" id="chk-blur-custom"></div></div>
+			<div class="ui-toggle-item mini-toggle" id="toggle-noise-root"><span>Шум волн</span><div class="mock-toggle" id="chk-noise-custom"></div></div>
+			<div class="ui-toggle-item mini-toggle" id="toggle-dyn-root"><span>Динамика</span><div class="mock-toggle" id="chk-dyn-custom"></div></div>
+			<div class="ui-toggle-item mini-toggle" id="toggle-aniso-root"><span>Анизотропия</span><div class="mock-toggle" id="chk-aniso-custom"></div></div>
+		</div>
+	</div>
+
+	<!-- ЛИНЗА -->
+	<div id="glass-lens" class="yandex-liquid-lens"></div>
+
+	<!-- ПОДЛОЖКА ФОНОВОГО ИЗОБРАЖЕНИЯ САЙТА -->
+	<div class="scroll-image-bg-container">
+		<img class="scroll-image-bg" src="ВАШЕ_ИЗОБРАЖЕНИЕ_ИЗ_ПАПКИ.jpg" alt="Фоновый паттерн">
+	</div>
+
+	<!-- ТЕСТОВЫЙ КОНТЕНТ -->
+	<div class="scroll-content ultra-spacing">
+		<h1>Тестирование оптических матриц v6.8.5</h1>
+		<p class="subtitle">Сквозная аберрация шумов, глянцевый объем и независимая кастомизация</p>
+		
+		<div class="macro-text-block">
+			<span class="macro-letter">O</span><span class="macro-letter">P</span><span class="macro-letter">T</span><span class="macro-letter">I</span><span class="macro-letter">C</span><span class="macro-letter">S</span>
+		</div>
+
+
+
+		<!-- Сетка базовых квадратов -->
+		<div class="grid-squares">
+			<div class="square sq-coral">Красный блок</div>
+			<div class="square sq-amber">Желтый блок</div>
+			<div class="square sq-neon">Голубой блок</div>
+			<div class="square sq-purple">Фиолетовый блок</div>
+			<div class="square sq-emerald">Изумрудный блок</div>
+			<div class="square sq-fuchsia">Фуксия блок</div>
+		</div>
+
+		<!-- ЗОНА ЧИСТЫХ БЕЛЫХ ФИГУР ДЛЯ МАКСИМАЛЬНОГО ТЕСТА СПЕКТРА -->
+		<h2>Контрастные белые фигуры и блоки</h2>
+		<div class="geometry-zone white-shapes">
+			<div class="geo-square-white">Белый квадрат</div>
+			<div class="geo-triangle white-fill"></div>
+			<div class="geo-rhombus white-fill"></div>
+			<div class="geo-ring white-border"></div>
+			<div class="geo-pentagon white-fill"></div>
+		</div>
+
+		<!-- МАССИВНЫЙ БЛОК ДЛЯ БОЛЬШОГО ОБЪЕМА ТЕКСТА -->
+		<h2>Сплошной массивный текст для проверки читаемости</h2>
+		<div class="test-text-block text-dump-container">
+			<p class="sample-text typography-dense">
+				<strong>Плотный текст (10px):</strong> Абберация и дисторсия сильнее всего бьют по мелким засечкам. Эффект колотого льда должен визуально ломать эту строку на смещенные сегменты, имитируя трещины на зимнем озере. Разлом происходит по границам шумовой матрицы.
+			</p>
+			<p class="sample-text text-mass-paragraph">
+				Sed ut perspiciatis, unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam eaque ipsa, quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt, explicabo. Nemo enim ipsam voluptatem, quia voluptas sit, aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos, qui ratione voluptatem sequi nesciunt, neque porro quisquam est, qui dolorem ipsum, quia dolor sit, amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt, ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit, qui in ea voluptate velit esse, quam nihil molestiae consequatur, vel illum, qui dolorem eum fugiat, quo voluptas nulla pariatur? At vero eos et accusamus et iusto odio dignissimos ducimus, qui blanditiis praesentium voluptatum deleniti atque corrupti, quos dolores et quas molestias excepturi sint, obcaecati cupiditate non provident, similique sunt in culpa, qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio, cumque nihil impedit, quo minus id, quod maxime placeat, facere possimus, omnis voluptas assumenda est, omnis dolor repellendus. Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet, ut et voluptates repudiandae sint et molestiae non recusandae. Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat.
+				</p>
+		</div>
+
+		<h2>Геометрические блоки и паттерны преломления</h2>
+		<div class="geometry-zone">
+			<div class="geo-triangle"></div>
+			<div class="geo-rhombus"></div>
+			<div class="geo-ring"></div>
+			<div class="geo-stripe-box"></div>
+			<div class="geo-pentagon"></div>
+		</div>
+
+		<div class="circles-zone">
+			<div class="circle-bubble cb-1"></div>
+			<div class="circle-bubble cb-2"></div>
+			<div class="circle-bubble cb-3"></div>
+			<div class="circle-bubble cb-4"></div>
+			<div class="circle-bubble cb-5"></div>
+			<div class="circle-bubble cb-6"></div>
+			<div class="circle-bubble cb-7"></div>
+		</div>
+
+		<h2>Тестирование на UI-элементах веба</h2>
+		<div class="web-ui-zone">
+			<div class="ui-card">
+				<div class="ui-card-header">Вход в панель управления</div>
+				<div class="ui-input-group">
+					<input type="text" placeholder="Имя пользователя / Email" value="admin@yandex.ru" readonly>
+				</div>
+				<div class="ui-input-group">
+					<input type="password" placeholder="Пароль" value="••••••••••••" readonly>
+				</div>
+				<button class="ui-btn ui-btn-primary">Подтвердить операцию</button>
+			</div>
+
+			<div class="ui-card chart-card">
+				<div class="ui-card-header">Нагрузка оптической матрицы (FPS)</div>
+				<div class="ui-chart-mock">
+					<div class="chart-bar" style="height: 40%;"><span>40</span></div>
+					<div class="chart-bar" style="height: 65%;"><span>65</span></div>
+					<div class="chart-bar" style="height: 85%;"><span>85</span></div>
+					<div class="chart-bar" style="height: 60%;"><span>60</span></div>
+					<div class="chart-bar" style="height: 95%;"><span>95</span></div>
+					<div class="chart-bar" style="height: 70%;"><span>70</span></div>
+				</div>
+				<div class="ui-badge-row">
+					<span class="ui-badge badge-green">Стабильно</span>
+					<span class="ui-badge badge-blue">LinearRGB</span>
+				</div>
+			</div>
+
+			<div class="ui-card toggles-card">
+				<div class="ui-card-header">Статус модулей ядра</div>
+				<div class="ui-toggle-item" id="web-aniso-root">
+					<span>Anisotropic Filtering (Аппаратная)</span>
+					<div class="mock-toggle active" id="web-aniso-toggle"></div>
+				</div>
+				<div class="ui-toggle-item" id="web-ray-root">
+					<span>Глянцевый блик Френеля (Лупа)</span>
+					<div class="mock-toggle" id="web-ray-toggle"></div>
+				</div>
+				<div class="ui-toggle-item">
+					<span>Аппаратное ускорение WebGL</span>
+					<div class="mock-toggle active"></div>
+				</div>
+				<button class="ui-btn ui-btn-secondary">Сбросить кэш фильтров</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- ЕДИНАЯ СИСТЕМА SVG-ФИЛЬТРОВ (ЧАСТЬ 1) -->
+	<svg style="position: absolute; width: 0; height: 0; pointer-events: none;">
+		<defs>
+			<!-- Сквозной генератор волнового шума для базового режима -->
+			<filter id="filter-global-wave-noise" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+				<feTurbulence id="globalNoiseTurb" type="turbulence" baseFrequency="0.11" numOctaves="2" result="waveNoise"></feTurbulence>
+				<feDisplacementMap in="SourceGraphic" in2="waveNoise" scale="35" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+			</filter>
+
+			<!-- Базовые геометрические профили (Матрицы 1–4, Автономные Base64) -->
+			<filter id="filter-base-matrix1" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+				<feImage id="img-matrix1" href="data:image/png;base64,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" x="0" y="0" width="300" height="300" preserveAspectRatio="none" result="mapM1" />
+				<feDisplacementMap id="disp-matrix1" in="SourceGraphic" in2="mapM1" scale="40" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+			</filter>
+
+			<filter id="filter-base-matrix2" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+				<feImage id="img-matrix2" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAASdAAAEnQB3mYfeAAAKl5JREFUeF4tm0msJWl6lt+YI06c+c43s3KozK4e3QbTICOEkMwCL4yQvGPHgj2SBaJp2d2AaEDCXoOExAYJIbFALNhYSLYsS21s2phu3FVdnZXzzTufe6Y4MUfwfLexXJ3DPSfi/7/v/d7hj0jnX/yzXR9Mpau6V1h06ltPUz/Uh77TrHSVB528xFO6brTpeg2CQJ3Tauj66ne1grGrKnCU83cf3paaNL68Cd+ddTpRqD9eOTqcOPI7V5lfaxgGuipqPV04GjqOzpNKbhKrDEq9rHx9dONq90mlYeGqdaTxKFB5Uyl0PJVlp6YP9ElT6j/7rb7ex9peO9qfSCOvVxVL7c5VX3cq3V57vac7t5VTcf9G8stK+UGqZZnpmHUVs0huOmLxdSuvDlS5kTzfU961ct1Ooxkbjluttpm2vTRIArWeI6fr5LaddCgNu0auGr2vJaWRBkeRZkmtiRJuxKLGuZLKVXFXKjlztGPB/drXYhIoiHt5/Lm57FW8pfBfUIxhqfAnXPvC1yTrdf26UrXwVTWugqhV3/c0xdeuaNVSkNVBrqB0lGSeqhvWUNUqnIZ7sh8K6FGMLmlUx438j9ibs9ODKFL1cSRnu5Vb7hpVd55cLtiXjdqMC7Opsbi4St29qLXXDNVGjko+429LRamneN4ppyil68nJa80nnjZhpqpqQUHMjSnMHDQkvm4Dfn8YqfvIVTSs5MwoeN/qJm8FYKSMa63ZfO/Kv6WIcSLf6TXehrrNSg0iaQoC1YXKQGYYeKrpeOi6mnj8cNRqMWOzSafYDelqomTItd1aAFN+QdEpeLR11N403K7X8qJR6fDZygsNP3JcR17ka7D/8053VHXx01ajJ0N5aSuAoCLsFOz7ANtVfWOFabX2+EEfKXtJYYJUxaDVgM851l0Wn186SsFywJh0Hg3if7K7mut1up4O1BVsiqLNxqEefRwr+lILajq1iaN1XWo/Gaqnla0rmpHrtJLO+HWUs2FuretamzZQuOooCk2i0xEIvsxq1WzYYWSYaM2zRudtJnccqafwczbUPgzkxleSs6zYUKMJF2lmzOU604oq+cepkrJVyRf6toUbPEW+o2pQq98HTqtK24oN3VYax2wQxISNow3dm25YdM48wiGpH0i3LPCiVgZvTI4HCoZAv9ro7DHwfwxiGvjnIpf/haMDp9MtRanhnpYxqHel6ipROwDOjNF9geGgmiLGh2yQEdTMA3U0rzRuahSyPue5VH+cKwQkd6xPCehKacaYcQE5zhkI+e1/W/efX5T6CtWIgdAP/3St/f2xXCBTDzsNK0aB/yI2c8CFGpDSAlenjnTEWPzgC7575OviOtP7JtJffhZqwk3a21rXa1oOem7YdEgHS9D2JdDzQWwecnIppsc8N3RjtF8r9RI1S2YajjjjXr6NZBxpSgeLnNYHsM3A1+Olo//2aqVvPRpxUXjqhJ/DWW7qc+VebdNrCElmINRlRKM01mVR3v/9R3DIj0vpyHHhm17Ob/2dZd9TIr9jU+tA6wNX45SN8gUxkw1sGrDIIAQFna9u3d3PZw9PXN7lmh3O5GaFyr1IAYuboCTrVaYxi+wgqWs2mQA7jw37YaxNzX1g/wHDuWFeu6JQQnVS5nTH73tmuwfvWcvGWFfD911Q6Htsjvu6FWo0YMNHgWYDEMam/LtOA9a2k80pXBKnjFkJH0CcMWoC3wRzTxeMZMJYGG3sjwNdszfnO7/d9p6TK/ICbbatjqnguxD4XPk6GDU64ybpDfMdJlS4UswFV2vqjNyEO8aH0WAa5RQN9UISG+AH2kIUBblQN2ZDIKgCgg6o4EdKB2x83Op2B8SZ2yFdicb8JIJVe4rsA/kANPSlPODsRbBO7Sik4eshl91wPf4csYEd154gdyZzFUWtugASNgIGwchiX1Wac9k/h9Ny0DoJQCgj6bSVAhrhlkmmFG0O2MR1QoWp9MWHXNMpTH3gU3GbWTo34UJAegcb7yCZtWkqsK7ghYJu9WyqTYDtQazxo0DpJy2z3Wk8axR8kxs9lPK/Gqr+KvA69bXmewmbrsJez45qCN5DzlyVLcSZxapud3ATBVWshPv4Q3ZYUOrzmiLTAHQ53xirskaatArQe5oyYUwKn86uIEO4yYUEAaR+epmrm+Ez5qFWMzgLJSufQ4InSOCn/3epzZ9levCZeYEas8NIcG2d50ijo3dXhfw33H/javMCGXrFYoEvUq8OOAbHEA+ddocQUdCzYINso9FjmPaJpzXmxrdZpWIF3V0xbiOMESpnvKR8R9GXKA0IikHi/JR5PqFoD1ole5AwCOlg/XoJGvADQEPtnDHao4uH+BTWGS9pM+isYHvT59RHrWpGib/f3bramw9U4Hc2m4ZGohbI9tEbxvHb38n6O4B5ggwN0O4b4NWngfbYRDzw9BpijJj37ByJhAsGsPUtFZ4BtRyiAZGi8EpYlOuxUTZxSKtcyPJm1dNRihpQcYr1qoDwtpUeo+dbt5LPWOzQ9Of8egYCjrn2smeU7hijeaqbbc0814qYfR8kVPDBPsR2RZdbKD8A+k3Va2t/Bv4HH6gNfHEQDhhXeAluKeCsFm76cQ3S44G+CfmJZjV4jz4DIY7DzPFlFwlcAsE4B7Iw9b4VkovpZa/bG2aMMemZG58ORwE6PoPZMTXbiYskoblDVx2bjruaG3pabqXJHh0YmGGB9c897DOSt28owNpCcMm986TTNK+9g2yx4wn3SZDJTJt73zBgZpMqRYn4+WqLNCJ/1yapFPcNHb1t9VXP0wr3t6IQySGbH7E2uMVs/Roib1GTBOYDSBSS/65LBBsUQYSuT8cT/H3LZjfA8OEwVI4CeJiPzbLUCHMU3BaqmHnHoQiQ1AR43dziBpehvE0tP+L7xQ4fAEzRZ+ctPgF0bBbMLNC/BgXeHHWxTwDhfphoAIp6k8IUyULPC2z17q5S9xJInxUqXqTax5Xm173ObzJNzyvtB0Odfb5VQJZIUYpmyEzHgS7ebFWclzoy34B/6CK6S2FXO9BLhnAYhQHIhDUxaHiII7IHTTmEg1ybwQKIb1I+9BDrOsLlzZntA7PVeHB+1k8iDRkLn58FjESOZIVpjfXERFLSihbGk0Tzb+z0ZlKqeJjgH5AlihjhAmMQE7HRLaTmlhCpU2oT+zrdI5CgPM5YkC0IPBkwTri6XagI5GSLXvtndH6fG30S6+ayULj14SJU5IJ7n1GsDzhS7nXkJloDdRdbrILfE6ZMvl1mtBlYYAKBc372EIcZNZrCMQyqnO//q11/SecOIDOWoRxnOLNFIG93bLICN7sTZp1RCSCuihm1xcJ2uEIjJxZKJx9zky9eskGKuIdj82DqLdLoos+WpHIIsDF25rPpScz8bdS+DigsckuI+RT4+4xUP4vR9Ea3S0wYIWDsg4a3ru6A8YP9SDsUpCdptlh2F4faUpB0hR0GWY7JaIPx6UHlgozDmLk0gFtitxlf3OHc5H7NzyH30lD9nb+76Y24fFJJQbU6RHME0dQtJFBGqtlEmiEdbqMBUlnAAS7z5Rp8SVyUQDHCb2qwgQuGzGON8/OBfXFdAUkgD8kN0NwiAo47btphR2PGZ95Av4wHkmtk6C+5P5uqkdUEiQpAzfoCBE0bxX0oH3XoGorENamRPsO+jzeBphS7wUB5XDfskVYM0YRR3jYFSGi1PxyoZurjeazb60IDrp9DrN1bxuF7/67GvwBDJGkIAraQYcBc5czlZk2UjQYquel+G+qsKnVc8UE+VyJzNi6ATC084i3w/Cz0CzjjmzjAN/uhbqj8Pv+55IJqjSmhsAma7aHZ6ZhRSyxfOJieVq+4bk1HHhDEXKz0BgOUwQfJONYIozYlaldlTULFkYpkSWP+56TXwWWjX05SfYbmH6AK7YR1TCBV+GC9IfzMhhqz7hIzlUKcnw8zCjLRmw8bfRSY5cea+sCvIBCt3hUkKMjprNLyZ52OylSLT5ewLTB/yzzmzB7+v8NhpcxwCE1XVnlm+frLvh4BwWvGxJxhhes6ZTxKjNDiWa7t8538p4zOAXxx4qvFWo8goQb0nL+A+b9oNANxPerhfOCaePjsl+j680zNV7DoKcTG17ulp6tFpSdbxrUl/YCqJTwSoi7hlx1Njoj2oDknJabDobKbSiUqVqH5ASR4kI2UvS50shfobh+y/7WvffeffmAGuzXEs0m0Y3Za/PIIOH2AlfeOJwon2FhCjZEK2USN2VtWEzAmtoaCz9YULUJNrraFIkipR7aO4YsB8FyR0EpjYOZxjFyFfqc9ELBizhfAmP/XCdJp5wsB/+NDnvElY4SPmJA28xdI9abXguJ6jJKH0hwzVn+Gtu9j0Yesi0TPuDEifNcUKCaO1/zeGuRYiuXz1abiGtx7wrjntWaomXtJF+fMVIRe7kJuaocYx6Gah9jK50AtQAUIOGY6UuDqYJb6NRUngm64qKlLRjocHgFREBBOQi3pajKEA2D9AzZhAQXa05MTT3dfBgEMzvtzpO+q03Zh12WmIcioKdWgRjsIL0daR3Ru8SloaViXnQhtGFVmPD7GX5D+AkyNkbRFdRdUQjwUmCJwvWqH96eYDuS7RQ7dBWuFbw4Z2xypHCHFRoJuu0elTpjrKdAjttsNXPQ3Zm57vtRgH32isZirOuL3GPMAIqzQ155AUu6Y44SsAPOibvcZfYfLI3wqPGRkul4P7ggoKzgmy1W9d3WB/9+Q6RdsejSLFLPoHsntAspE1igP4AGPvPEURHyETxnzM5TFwcvvzynci0a1rRE0lIywHdCEjEGd8+eMgrDhBjK2vXjcP8EgVVOajIlqFnw243qMyKBgXGAzLB/BhU51mIuQ7rkzLCaLjKZ8Gbc0Q+cpk3K6XzOHCR1smdUC8rtFEQQC/NcUj9FhNTg4mC8NMTr8HMNxOqCDfDb/NNTsDKNFprComyCH+T6SNsMk4emTx3DGY66NU8wP+RVVcFi8tqQ/RnOK3f7wHtTQnIcP4Qu0Hsunfgp3sULHxgeya29QKiKyB7c1ZAEH8vQOe71tdsryUgFNCyBqj707v/kf6r4bQQZUzOdipqE1EuWUpRz+zrx2zIz1sDiqdz+XHpXeUIzlXa0RpFBBjGOI8Ckb/x+XvmbHZAXYeI5E2uGGS2xem61mZHw2vzSipHvrrtQUNHV2XkdHK+zyDj9BXrw3YAE227PTYRjdS0l3GLBzGP0bjOfdF71+H9L+5NmEAju6NAU5gmeY8au61rxBGc5yffLYY+alP/lBrtn+SA3K85TEu6OYJS7V+c2/lfUhnepgZZc573FTMjtpAQOicBnylkq2cAWugIoDMyMiI5hjO/CxYy8qzRzWJMt4H0Ji1heksgFdEJrbsShm5L5DVcG1sKP0iByAB7DDF67HH+5RZp+zv3dYQ8W9wgh08dkeuBqwchtR5HQHV7gPuMrUjsKQ1TyVA+PvSHs+qXDL3+0fp6oxPWvGQxTThcg3ZI79Dx1GKLvPLs5v/v2yH8DOWyJqzF+0RNpHe51+yO/tXD+cdsq4c4FzGnLzEA6w/N9hJHZ0dgSDO3bwQKEa06mK319gnhijBdU+ZfkZc1Oz4DBBLbhOxwZWEOoIyT0dOfr01VYfD1Nd3gcnoA+6ZnuGSC6+1+gSWUtQkdtFrS+z0QungsFBC0zfR7kyOGTIIirQUVG8EXxyBZKnKxAHIe4wRDG+5IvXsP9Zpo8HAwrAWBDGXHcP4tqHWU8HGp5EGg0gOoxRQ8adcfP7CuLHR3QzYt43hBOP2axv+RUY7TA2bob7w0A5qEO9LpQ+jZhFCIyCvaPj6Q4fTjCqX5Mi4Q7tek3p8BJ3uSbkXA8gDnR9hHNKIC0ARxHJa3xPf8ja3gTK/g/dQjYv8pzCtOQKOOqnfO5Vov5ypJ/9CaT7e5DtH/PlV3znCsuLV8GcYthSTd54ehms1O/5OoFz8idwBQV3Ddp9AKyIxHbWMI4TZKe9P6ycQTgVF6nR/SHIyGBOl24WG6SPjVB8JWdIFxu3BxAl45DuD/D5NdEaqblkJED3aoaa0BHMI8yJfMLU3kuDNJmD+b33FxikisBSvM91ipwOTmO9fmUHmZ6CH7d6QPF3l6GOqljdTwhWDfF3r9apqcaK//ZYwy8mCg5QL7hnBGeNMVQtUlz8BD6pAzUU15Rui+kbX+JEuafr48YCYG3HSo3JW2OHnkgWPnxJhPXZ3KAiTwO3ksptcRw+/vboKTxA3r99EKray7llqxMW3tGhljhqx0/lE2nOdZq7QpltFLdWMeupWeGv4c0hzxXj5+FBooKi8n3/FyLd5J42v1/qwMfPE378r4O0l5WmbOCaax19FGuCcnUFUHdD8kDPfRLd3u3u/YwZqh6UxGSMgj3EjykCfsaCW05zGTS5yPDsmn0bDLqEb5iR4Pf5ENNgR0uw6pAZyvj4mK6eLUtmF5PE7CRdS9WBHM5rBMGthrGS00i3mI/mOlIKZFOqX8AFi3dwxEGo/YJC7TBHeIFplGp1gRx+qFSzeItUq5tSH12TG9DpLEaBfoWNHYBAxqzPmJrnEC7dnSGdN+dAyY7t2NBdDbvzx+5NqTme5gZC7ZHJGDfaQXZD8kTF2DaMpD17yPEvzOb9kV2bkFY94N/SXYe/tEOEAZLRhBQAJxaNSVunOKolCBiOFNClmMoVq4AbQGR5pQHQHzG0ZwSPAkJzkD8nhjsYvp6oa/IYbjy9XRQsKMPtEbTOt/JvYWZk1k567bFc/SzRzAOFMPa0DLX4UQ2qWPg1agN/HLGD+rLVi6tCCfZa2PeSdc2SSFeM6cdYwfptLKMYf2zmE0I2v8JeDrnm8ta3Q2q1LZYdVXG7AOPEr94DTMExM3tSanTU6l2Yq2FOOwisxYDUtygTldy8zVXSsYjMb3HVZb7dLFCJdoefM38UJeAGdjSmj1FLOjTEGdpZZQ96ikfI6wNMMAtrQIDL6D0GmreZoz0KlbvcFyOUQMJT+Cj+Rq83Z/AECnSAi7uBj6It0ZfPL4paLFNjmHZBCh2BkAr0Yvs0B0FX9kzAHp2FGHag78FzE+rtlgMdeETip6XW+3R/tpPz/X+e99muVBTh+/nQjq72t/hzKnfKXs6WhJsniS5g+RkLdUlfLv7AHoR5JYGm5eIseIGJOgSLNeZidd1qyOdak0oMTVojRSzIzuCgBpwigYjvLomyNT5gcpBobKGIe9sD0ghJXWFmUERNp7jFJpezIqzNGxWMkceIdqClY912fgmlaH2bM8FIYV2omSKbhk6MU04mSQ49XawD/Yl7rW995VD7rLG1Zw5RLOef/Ebee2wCD6XAp1N0sicXJHaSwuJ65mwFxAcJ3IAnr7iw40Ty0PCG+aROOEYSVhzoZQ/BXPLdEe5xR1dX3ITFuPy8YzcJ47ODhFIsZWHenvHr7aga7zC3RyZ0EjvC5+EivMAABSgxVJ2dSxp1Ic3eHJl+5sEZIJekqGN7DM59h/YkinknLodcMzGLjmP1s04xTbiKMU/HAyUfcR2z5vZoDHvu/ON/n/UHITrr17i5SEUIfJAp14t0TGJ7BTMfwhELiGXKF1bMbG/niMxdBycccaMc33BIwX5YIS/vQ41wRzVFm9ghBrKTke5mdC2ChN7PgTwF9+CFxidZoir2XM+iLJFfNe6vOCOoEFwKumwudE646YnL9kjuBLP1Bjt+jmr9Kmv57MCUFWnFq6zvUC8M2ICid3xuTNHrugQZEHBb3IesnvGJykRb9mv/5/zr7+b9hhjZrwkGdEeDQCs2+oBKdzBmCwJa0t0OrIZjfk5xfFLcBp54iFbbc7yLTakHdPN30eRvTVL53HTLuMxp0BJl6FmgQ5Q9GvpaYKISIveqxalRwGIL7CnUBUp0SuztcXINkbrn8/aMY4SM1iXq01RCdUGGpxPm+g8Ja3+bn/9wOdDuLtf6KNE8gaNAoU/zuqyQY05vwIjBARnfL0ivdVBrQmFzRm2Zg2p7ltesKT2d7BKYkYvusfntLYuAPV1giELpkT0BKrr7c3rykaYHkRqkcLuk+/NQ1xil8SAinjaKR8wpH4qQyGWAxSaDJ59E2gBlD2/gwZYBi93BCfGzWMUTOhvjJqeJ7nB7zU1Gwdk80do1n3/I+pDSGh8w3Oe6o+7+vL+ggJstZgn1er4hEXK/AWpQ8GsOCkIUaUSm2eVWDKDP5yLM1o6/y8z6Y81dF4jHD0Zaz/gSNxwCnYz5TWcQmIUQ4H8QJdrwM5ZOmNlijCCgJdAn1YXIZ4ClXeHgnBjiwf/XLLolp7/5vNJz5Cck6Qm3tiXYCNau2KRf2FsgJfPKfV7YdxrtzNE9iDSuGCPsckl+sJMpvYH8bu0BLSkOD7C2YAUfZHiLHVo+/xKjexxqbs8KvIoUCWrYrIsNtdPkO5+Ch7WO2EuGi7WTYi8ItLUT7oA5Kc422FrIYwbEMBMpXbqdtRojPw7k0jPH9njrNsHOwnr+IYTJnNux+Byz8v51o0fT8f2j9AhtX7GQGp4Y/cWR7vi++QDnLf4COfXcgPjr3z/ZtROdm5zrQK6GvJhrDxi3NT59+8zXkBxRkDrtxLeF8Arcn4eXHUN6LEnnp42+PiOwkfLqacWMh4wKHHCDZPK98ubn1n18wCh7iW4g4xD3SDuQVz5D+qXFaA1OzqOq7m0gf0t6ewfr47sr0HCNpBkeT5jLKWLafoO/p6oZBZtwkbefQUBFhLRUSnxfa5g33oFNuuUs6Dgdun4EG58yInR3+LDRcpwpmOMt8Awt6pEOIVbGgRVgcGD8D0gmYejODmfwE2uQZ+OQw0EjEPauIKhZp1lDi3ErzhwldygULhURAH3Muh2mYHnsDDHY8l/J2BB2uiRnnXiJjb3hhnH77n+q+pwNJmO+OSQ08EvHzSrisNdFXAQXCBkGLyG2PNDVT5mdhyJrJ/cPIu2BaDQgg6O5P/is0id0bkKqXDpkZZMvZnmFZB6BBA97WhJp/RQU8PcZ96lZRIo7vF1nGo0hVdjdBwUOC25H2F00Mmdm9+GochnpwMn16k9bzSjMriAxwgUx6wijgRYQq899fPJBSkPecP2v2cOYKZljHkPmjBHXvL7OkXOkEmg73/5V6AT9aajagHEomQs7ViowPhWpLjXnhlQNDK74hNmDVDFkWEB+AZ1g/8gZGmtnCQe+HvD9bPHz54wmKnY2mODIBvZUiWKGIMO3zwI8J8B3mAtEaQLgPsGMZRj/CIdXMvp23tjTkQHK00JeJfeNWKe9pNFNUaN7lBmczYA1qkCgOYY63KqO4RLGKkQ1AgKUPTH7AiXwGKUVhUux9r2DOv3Wfyn6FpkpKj5Ep10WvkY3l8zPUReSAjEM6LUHOhIWcUGnI+aqtXdv7PgqanW3ZcYhljVtnZYxDm+rI9LZBmi3FNJjExHZISH9FXaown+OHZb4rn6AQdm+KvRYIzviZ8X2eh6kZWHG3K09Goe8hCV3uF/Bf3yEn9fkDUBGASsQQJ/JJ5Ba2iCdQ73ud0pQhBB7O8W5BnDCj2oKdFPpmHC3GhPjQZnr/Dnz8nqtfWO6FekMVVgMMpUsdkd7w5tCA7Q8uvb19g9ZyKcwN26vu6g1xMre/biS/zlSClNH5AJ77lbbSzh3uK8XBWjBCcIvIde7o5PCvjp9IW/BYm9RBhxdzs+8PXQahIVofMDvV6eEoROcox2awg0NSbCLzELzJzbV2WszDgqD3CJI2mPdzgkDC6ds2EdM4d2bLQm21CVckoLSazxzeExxZ3BUWerhCQ2viZ4HwVSbH+2wl55myI9H4LgNC/W4tt1zHBs2eFWVJENkaRTqXhGBl3fDTYeJahzK/RtXdLU3stovtIxcHU8h1dQEHYhy3Xt+oTjbNdwLn6QqYHfjHeYBVDXI14SPDyn2CPgnQ5h9WmvLrwFkWhwC8CcU5P6dQ4rK/dZI7DHdz0Pk8ZaRpUAZyuIioXkCyV6BgvsxQcJZdLDy1Vz0Om4Dte8xYcEuhjyQwYcwOUmlbUOVprOQRypu3uLF0dMMHqipfGJgGyOPAyBKyOiXtVq0PcJJdgs7g2+073PNp8D/iDpBhD1sba/QmNzZAepkz9ctcpsw9z7kFpEpLKLaA463hKAQR3iwJswuQ2W4Stusa9y02Gh7xZosz1uGWNB6xmif4nfcI0hDcgVVZg09ZNszaskAQiXTuMwLIq5bcs6Yorf2DhC85A7I1P4ihG1Z7BUBh8g7Mwgjjx4/G5c4QeKlWeLGXktBLRy6nOL/l6CiwxMIz7AlSkf4iFGEwbjdavQhx3cjeRBPxwz7a0zIJZ8HCfUdhWSTO5xf79DyAakM7vGzRAMcpX8UaoX3H60KPV3FetNTZGY4orApLA+H6xrPb8dowQwivqJJGKpiseXnKMwe5ZxgXbHAzhGFCeg6tpcQQO4g6RKg1qhJQJPdcZdjFwMtDM4Q3PiYOekSHB8fZjZLsr8zirGzLOgwBWq1yjwnkiI3YUwCo6JUHkHTgJut3QJ5s/cLRvKu6QzdCmFuex1uMCUcMcv21GZQD7gvGRmzXlWZvFN756jUlOJm9poNPbCnSneLUhPi+W5IgezxPOq6d8QcDwsVaHyJ7X3H/WfM/f50AmI2uEQUiIwxCCnUj2zfjW4Zr0Pua77E/yi8f2tkhRQ5v/Nvqt4eetRDukMCO8Qs/Pc/yrT/3NXJk6FcjENnR13I4Iwwk7H5IcaJDEzCAlQUOrO0hvvrGsceKSCl+PKDWHOznTYibJzwSNRl5ouYuEyOJ1N8Y1voP/4R5uirrZ4zKjtk8SE6fWGvyoDCEGJbU+CS8TnAu9d8B3ArYO5fhblOx+n9MVftdJpw3dGS74GSCxDi2EEsf04prNnvY8j4d3GiJ899fY3s8x5lS8gCzvd+fdXXCPaBM9Ddenv/Vtf6hGT2AChCGPbWWDJCPkCKnQNYzE3t3A3z1NpLSMzvEAvroMUVfBFNR7pu7FTJXoDGXqexamKyPU2m9WRxIIsJ8VlcvvD0ns4+mqeKMjS6JBdYsWFuyxglHOFAkNAxNhn7DGTtgGWQ4P2ZvP7/H7oEoMa1hyusxcOFdhCqYy88mE+AVxy4a51X2hK4njL3LfG79whX7MX53n/d9fbG5AqSGa8xEZCLA2s3LsaFL08gCwf5IB8pMnNHYmQf9ycqcQdpQu2Iksg3SB6d+Wmg4ftOpx8ze36Iw+NLOLMRM2iP0j27Lu6tt6NxCmHngngV9UBnD0huariDsYjptZ1NUuWfP5C1zWKFI4p6xx3tbfF8Lr37vNMhhQrwKPaeg6UEe+PNjt9dI0uuUdjJFOs3SbbXdH0b6x0yBnqc3/mHu/4aqE3o5ubk5/n77oZOekRaPuxip8q1j91k83johi/ZO70pP3cgmgKMoqqoBheehvqD8kYfbyL9ShbpcxZYADM7VwjswIONbleoBcWw1/PtWNwadf8EGtkq+dWjQxOYHUBqZa/sWbHZ4BR0De3RuxEv3HMXb5Sfu1pwgb8JWn/0vtAhVvpyCVJRsz1sc8La334OEuEOh2C3Y28uYx5sa2EXtKW57s0RNwTqKaTSQTbOC2b7LtTwhhtDYuGfM7sEh75HdiyC0ZRubM+HscvvNwqRqGES2tNzra+2cq9IXBiUO4jpgGBkr+L7N6VqO4Cg6xmICA+49pC5RR02ZHXESDX2OWIdId2KkbGMYOOCjgL7G7PaaAxxhZgm+9cnjIt/l2J6Uk0Yl89fkly7WOt3uaZ9ohnZ4/ZRo7O3hfYfDuQ+9ZTsOxqFPXK8kp4yLvP2/tUf1xZ3/hfsfQAgdr7R+n2mAUlrh/mxtyxcJMOlix4IcG5hV7rhvQZasKrzETEWyDW3uV4gmf1LNjWwkxPSFxZ5CRm55PmWjRwQRDycXfRXMCZz/v5Jqw+M2viQWbQT2n1P3oNOs4fIJHJK03CGMLZpvAPi0oLoDPsTbBIfqUtL1KKgKMgFI7qEg+J5onRCQSlYjNnZfjnBswB14x/GI0C6R1f4lwuUBm6zd5bd4y9hfNZABbZ0vz5U8jdSzWZ0mOvCh/f/BMZmF/7R4ceOXkBC82cs4DVR9zWbg7FTrKa97zV7CNSZzRGm5ByYWSSd4L+PyBM18x2fA/sVnSVj2JPe8AHM/oTrnOy0+4W1Yn6f9xXMz+K5pt8AewyXWdwSlNg/hOrI8JsAlXljL1ZbYiUb4D0mOM8qJsCVCdiG5PAx+3ZixfdaglNJM4y/ooMRSmHnj/DN/6aJv/WPin4DK07I5v3EfHuGVqLvbNrSyYTOLVj8mMh7/qk9tR1xE7wDc2hhoqRI8brSK0gmBeYYS6xyp7/EWLzl7+YfmGvm3T1Ay7lWRcyzQ5WSDdIf1SCqt8WzKJ8NOsA3ZvG1BSBQiGzDoaiOkZ6dxWGotlx3Nur0E2KyjdgvWnizdwnsdXxS4Ag53pGYtgSmGcaosrPG0NMRave/Xu50MBjeO90NY+F8/19u+gLNtXOSddbh5DArkE8CU4ZsfEn7U5q0IQNEXKDpqSbEdVB4yu08kU13sHQPXN2nrl5hVWdwwFfQqQuSWnJMx+nU+Eo6Y673jmNVwPWOjQ8hx4zrJ6WrjPCUhJSEIGSv3lhWJwLdP8Ozh5plgy9waQIR/eEU8tpKv9dk5I1Uf20b6GekwB6zZT5mhbrYu0Nzimj+pWG9YoztQLdAhWYUI0MlCvyD872/t+nZK51go0DJNLiBcELY3rS7z0mEXKzIiMR4+ZbMff+CM1rLXzPfBCD8t+dQQKB3Qze/9UtT7TCsMV3pUZgaS7qlk/bvBDt4xF52aClYR/EqEue6LTWiYOYnG/vXY3zWXsfvWcP9vz6jGB3oqPi9vUlaQYz2Jsg71hyfDPQVEHa7wqBN8QrwzZ1PCkWlzJxFjAjCwoYtNtg/mysUcF97fyigEM63fx1MQWWRZ7AHnmw0pMIlC2vQyhGOqprGxNbd/ePwnqoF9jwfGPeMRZcyq5iXkr+v7f0cTMsEyQuAp/8KHiDyFqa3NMDO6l3m0F5b6ykYZVTGyGzsTRQWNCJvmDQGXoLBIQ6zsSEFXWFuIopm4cb+NVrH9TYbdvRoeJ8RUv7eYnTr2gEsaOF7AdazZwRce9eJVd3M+V/GJcbUeTGrBKU9o+L8g9/I+yl/6NDgeE61gXoSdPqDd5X+Oi4sCkO9DrcKRiOCTaGvrB1dsfmGiHmMI9raP2acM7NjR5sWKWXjnzCTVzB0ZRUHjqbDdl64u39HkM7YaSwkk2F/bwtXV59V+oUoVomyDCHNDaOF5CNdri7O+SxKk+ImHYu42OAFjZodEqvfZQSwGEjjJezNlR3mLMFnUBuwpAHGI2O8jljD5V6pVZPoI0bnA5zgQXVDhzGbYhC6GWz7HDKiOjlYtcdeZkBcYBQOgOcaVdjQbZjiCriXXzg6hiA7Iq2d1vQrNOBtzZwHOiU9vrnm9q/JDT8uNfvCjq1AQFnAafzdDYXJmHHY+vrHjfKXECPd2pvgFCHiu2mpMT4hYl1Xr3OFQ2npohYYtRyzgxvQlFEsb3JNvknyPLDDERLiGn5hvXmDfQdpkwwPwSZrPEyDLD/DCr6BS1rSZE1Tqzl7sxeuK4gjtUdTzJid4XnG1sAyoxizI2bLzp0S2DVn8W83qux87ykMiodvzSBBIBZhO6A2wKZuL0rdXAB9OwKbIzl70mMUAWXGKHUaYo9r7meWe7fH+ICIiIRZY3mndxBoF2gXdVogzbG9ME0KLVnohvgbPsXU0JkNTXp4Ci7s+NvCEpZXp3DNIRuKChwpiECqBeJSorXH9Qgz8uycAP6qaXjIGMT2aH7EAjsjFuLwhNw8w2/f2RseODIPTbYE1mJx3SGw+WRINTN1dKPIXI3Q6HASAFm6z3eXL0q9euvo6Zii2T8kIN2FBJDFkhR4Rjxl8R280r/dafum0rgIdeO3GtgTIzpmzwX6olKDA51MMWIgyw5Y7THZOsRI4UHsn7DufyzdLe1EmnGCbyxHPGA0X9wQiRmpAfx1hUVvsclmr13ChoOE9mSV9rLRlO+MQcJ5jbvIF5VWSJDFRnt9/eYNVQfCJBWSWakyAWLb9t7eRnyuOyQtUkl7A7PDn/dnhXYLMyR8ly49/+Xo/omwj+zY6/WYL13PAowUsP/Z6l7n39ehxubg2OwB8M/x/g26Dv1YylZMYlyjCls4prBXXTA/YxqxA2nJPkq05bo2rnQ1SfAOcM0F1z3cWndBzDtA24bKKdaQ6+xiOo6XKBgFh7jtgcR6bTYHDrB/C/QM8rEzufU55oHNJfYQH2hlm4FGbwgqcxaCUjx4GOic2XMYDfeUmwG7N6eJvrrn6QzjNKWbLddYIFMhqrDysKUUIIWV3z2CPJ8NILdAX38e6vo56W3AHPKB3sFo7NF9rpFjrmI71kKq7F+W2mFNQ26wx2/BPNdFXdNVfsx8D0CTqUCAdW6fODp45umSZiXY6YKL2XtH5g7NxVYWymhChjIMGMkOHurfB/p/LuDyCJBLTsIAAAAASUVORK5CYII=" x="0" y="0" width="300" height="300" preserveAspectRatio="none" result="mapM2" />
+				<feDisplacementMap id="disp-matrix2" in="SourceGraphic" in2="mapM2" scale="45" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+			</filter>
+
+			<filter id="filter-base-matrix3" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+				<feImage id="img-matrix3" href="data:image/png;base64,[ВАШ_КАСТОМНЫЙ_BASE64_МАТРИЦА_3]" x="0" y="0" width="300" height="300" preserveAspectRatio="none" result="mapM3" />
+				<feDisplacementMap id="disp-matrix3" in="SourceGraphic" in2="mapM3" scale="40" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+			</filter>
+
+			<filter id="filter-base-matrix4" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+				<feImage id="img-matrix4" href="data:image/png;base64,[ВАШ_КАСТОМНЫЙ_BASE64_МАТРИЦА_4]" x="0" y="0" width="300" height="300" preserveAspectRatio="none" result="mapM4" />
+				<feDisplacementMap id="disp-matrix4" in="SourceGraphic" in2="mapM4" scale="40" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+			</filter>
+
+
+			<filter id="filter-base-matrix5" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+				<feImage id="img-matrix5" href="data:image/png;base64,[ВАШ_КАСТОМНЫЙ_BASE64_МАТРИЦА_5]" x="0" y="0" width="300" height="300" preserveAspectRatio="none" result="mapM5" />
+				<feDisplacementMap id="disp-matrix5" in="SourceGraphic" in2="mapM5" scale="40" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+			</filter>
+
+			<filter id="filter-base-matrix6" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+				<feImage id="img-matrix6" href="data:image/png;base64,[ВАШ_КАСТОМНЫЙ_BASE64_МАТРИЦА_6]" x="0" y="0" width="300" height="300" preserveAspectRatio="none" result="mapM6" />
+				<feDisplacementMap id="disp-matrix6" in="SourceGraphic" in2="mapM6" scale="40" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+			</filter>
+
+			<filter id="filter-base-matrix7" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+				<feImage id="img-matrix7" href="data:image/png;base64,[ВАШ_КАСТОМНЫЙ_BASE64_МАТРИЦА_7]" x="0" y="0" width="300" height="300" preserveAspectRatio="none" result="mapM7" />
+				<feDisplacementMap id="disp-matrix7" in="SourceGraphic" in2="mapM7" scale="40" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+			</filter>
+
+			<filter id="filter-base-normal1" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+				<feImage id="img-norm1" href="data:image/png;base64,[КАРТА_НОРМАЛЕЙ_1]" x="0" y="0" width="300" height="300" preserveAspectRatio="none" result="mapN1" />
+				<feDisplacementMap id="disp-norm1" in="SourceGraphic" in2="mapN1" scale="40" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+			</filter>
+
+			<filter id="filter-base-normal2" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+				<feImage id="img-norm2" href="data:image/png;base64,[КАРТА_НОРМАЛЕЙ_2]" x="0" y="0" width="300" height="300" preserveAspectRatio="none" result="mapN2" />
+				<feDisplacementMap id="disp-norm2" in="SourceGraphic" in2="mapN2" scale="40" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+			</filter>
+
+			<filter id="filter-base-normal3" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+				<feImage id="img-norm3" href="data:image/png;base64,[КАРТА_НОРМАЛЕЙ_3]" x="0" y="0" width="300" height="300" preserveAspectRatio="none" result="mapN3" />
+				<feDisplacementMap id="disp-norm3" in="SourceGraphic" in2="mapN3" scale="40" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+			</filter>
+
+			<filter id="filter-base-wave" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+				<feTurbulence id="waveTurbulence" type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="noiseW"></feTurbulence>
+				<feColorMatrix type="matrix" in="noiseW" result="normalW" values="2 0 0 0 -0.5  0 2 0 0 -0.5  0 0 1 0 0  0 0 0 1 0" />
+				<feDisplacementMap id="disp-wave" in="SourceGraphic" in2="normalW" scale="50" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+			</filter>
+
+			<filter id="filter-base-crystal" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+				<feTurbulence type="turbulence" baseFrequency="0.06" numOctaves="1" result="noiseC"></feTurbulence>
+				<feColorMatrix type="matrix" in="noiseC" result="normalC" values="3 -1 0 0 -0.2  -1 3 0 0 -0.2  0 0 1 0 0  0 0 0 1 0" />
+				<feDisplacementMap id="disp-crystal" in="SourceGraphic" in2="normalC" scale="25" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+			</filter>
+
+			<!-- ИНТЕЛЛЕКТУАЛЬНЫЙ ХРОМАТИЧЕСКИЙ ДВИЖОК С ПОДМЕШИВАНИЕМ ШУМА ВНУТРЬ СПЕКТРА -->
+			<filter id="filter-chromatic-engine" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+				<!-- Базовая растровая карта (Сюда JS подменяет Base64 текущей активной матрицы) -->
+				<feImage id="img-chroma-shared" href="data:image/png;base64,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" x="0" y="0" width="300" height="300" preserveAspectRatio="none" result="chromaMapBase" />
+				
+				<!-- Внутренний дублирующий генератор шума волн -->
+				<feTurbulence id="chromaNoiseTurb" type="turbulence" baseFrequency="0.11" numOctaves="2" result="chromaNoise"></feTurbulence>
+				
+				<!-- Математическое наложение шума на базовую карту через overlay -->
+				<feBlend id="chromaNoiseBlend" mode="overlay" in="chromaMapBase" in2="chromaNoise" result="finalChromaMap"></feBlend>
+
+				<!-- Расщепление входящего изображения на каналы -->
+				<feColorMatrix type="matrix" in="SourceGraphic" result="rChan" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
+				<feColorMatrix type="matrix" in="SourceGraphic" result="gChan" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
+				<feColorMatrix type="matrix" in="SourceGraphic" result="bChan" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+				
+				<!-- Сдвиг каналов по объединенной динамической карте -->
+				<feDisplacementMap id="disp-chroma-r" in="rChan" in2="finalChromaMap" scale="-20" xChannelSelector="R" yChannelSelector="G" result="defR"></feDisplacementMap>
+				<feDisplacementMap id="disp-chroma-g" in="gChan" in2="finalChromaMap" scale="0" xChannelSelector="R" yChannelSelector="G" result="defG"></feDisplacementMap>
+				<feDisplacementMap id="disp-chroma-b" in="bChan" in2="finalChromaMap" scale="20" xChannelSelector="R" yChannelSelector="G" result="defB"></feDisplacementMap>
+				
+				<feComposite in="defR" in2="defG" operator="arithmetic" k2="1" k3="1" result="rgComb"></feComposite>
+				<feComposite in="rgComb" in2="defB" operator="arithmetic" k2="1" k3="1"></feComposite>
+			</filter>
+
+			<!-- СФЕРИЧЕСКИЙ ГЛЯНЦЕВЫЙ БЛИК -->
+			<filter id="filter-ray-tracing" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+				<feTurbulence type="fractalNoise" baseFrequency="0.001" numOctaves="1" result="baseSphere"/>
+				<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 15 -7.5" in="baseSphere" result="sphereBump"/>
+				<feSpecularLighting in="sphereBump" surfaceScale="5" specularConstant="1.5" specularExponent="35" lighting-color="#ffffff" result="lensGlow">
+					<fePointLight id="lightSource" x="150" y="150" z="60" />
+				</feSpecularLighting>
+				<feComposite in="SourceGraphic" in2="lensGlow" operator="arithmetic" k2="1" k3="0.8"/>
+			</filter>
+
+			<filter id="filter-anisotropic-sharp" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+				<feConvolveMatrix order="3" kernelMatrix="0 -1 0  -1 5 -1  0 -1 0" preserveAlpha="true"/>
+			</filter>
+
+			<!-- СУБТРАКТИВНЫЕ МАТРИЦЫ ЦВЕТОФИЛЬТРОВ -->
+			<filter id="matrix-green"><feColorMatrix type="matrix" values="0.05 0 0 0 0  0 0.85 0 0 0  0 0 0.05 0 0  0 0 0 1 0"/></filter>
+			<filter id="matrix-blue"><feColorMatrix type="matrix" values="0.05 0 0 0 0  0 0.05 0 0 0  0 0 0.9 0 0  0 0 0 1 0"/></filter>
+			<filter id="matrix-red"><feColorMatrix type="matrix" values="0.9 0 0 0 0  0 0.05 0 0 0  0 0 0.05 0 0  0 0 0 1 0"/></filter>
+			<filter id="matrix-yellow"><feColorMatrix type="matrix" values="0.85 0 0 0 0  0 0.85 0 0 0  0 0 0.05 0 0  0 0 0 1 0"/></filter>
+			<filter id="matrix-cyan"><feColorMatrix type="matrix" values="0.05 0 0 0 0  0 0.85 0 0 0  0 0 0.85 0 0  0 0 0 1 0"/></filter>
+			<filter id="matrix-purple"><feColorMatrix type="matrix" values="0.75 0 0 0 0  0 0.05 0 0 0  0 0 0.75 0 0  0 0 0 1 0"/></filter>
+			<filter id="matrix-obsidian"><feColorMatrix type="matrix" values="0.15 0 0 0 0  0 0.15 0 0 0  0 0 0.15 0 0  0 0 0 1 0"/></filter>
+		</defs>
+	</svg>
+
+	<script src="script.js"></script>
+</body>
+</html>
